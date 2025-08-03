@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://wl5u1g508j3p"]
+
+[ext_resource type="PackedScene" uid="uid://ca63bll2urr4y" path="res://scenes/station.tscn" id="1_om4aa"]
+[ext_resource type="PackedScene" uid="uid://b3i0aasaw3c3i" path="res://scenes/space_ship.tscn" id="2_8pqrt"]
+
+[sub_resource type="Environment" id="Environment_8pqrt"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 4.75
+glow_bloom = 0.11
+
+[node name="Computer" type="Node2D"]
+
+[node name="Station" parent="." instance=ExtResource("1_om4aa")]
+position = Vector2(228, 439)
+scale = Vector2(0.544299, 0.544299)
+
+[node name="SpaceShip" parent="." instance=ExtResource("2_8pqrt")]
+position = Vector2(0, -619)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8pqrt")

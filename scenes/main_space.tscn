@@ -1,0 +1,442 @@
+[gd_scene load_steps=22 format=3 uid="uid://di7pn5l15p40r"]
+
+[ext_resource type="Script" uid="uid://lop1tycrw7j6" path="res://scripts/main_space.gd" id="1_g6x54"]
+[ext_resource type="PackedScene" uid="uid://ca63bll2urr4y" path="res://scenes/station.tscn" id="2_vo0pf"]
+[ext_resource type="Script" uid="uid://cn3icbuqtnob3" path="res://scripts/ui.gd" id="3_dgjvt"]
+[ext_resource type="Script" uid="uid://dxt38v7wmyptq" path="res://scripts/camera.gd" id="3_diml1"]
+[ext_resource type="Texture2D" uid="uid://dy0cuvqtq0vr0" path="res://graphics/ui_plate.png" id="3_o8u4k"]
+[ext_resource type="PackedScene" uid="uid://b3i0aasaw3c3i" path="res://scenes/space_ship.tscn" id="4_qulxb"]
+[ext_resource type="PackedScene" uid="uid://dtkt1bah5m5s8" path="res://scenes/space.tscn" id="4_vo0pf"]
+[ext_resource type="Texture2D" uid="uid://c2rwqyih02d2t" path="res://graphics/up_button.png" id="4_x6h6v"]
+[ext_resource type="Texture2D" uid="uid://cdhvrxlvtb52" path="res://graphics/down_button.png" id="5_dgjvt"]
+[ext_resource type="LabelSettings" uid="uid://cwsdwvai3dnno" path="res://theme/label_setting.tres" id="5_mp1v1"]
+[ext_resource type="AudioStream" uid="uid://gvuvmtb80tc6" path="res://audio/engineRoomReverbedLoop.wav" id="6_o8u4k"]
+[ext_resource type="Texture2D" uid="uid://c3n6yokgxtpt4" path="res://graphics/port_button.png" id="10_hu557"]
+
+[sub_resource type="Animation" id="Animation_diml1"]
+resource_name = "blink"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 0.466667, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mp1v1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hu557"]
+_data = {
+&"RESET": SubResource("Animation_mp1v1"),
+&"blink": SubResource("Animation_diml1")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x6h6v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_diml1"]
+bg_color = Color(0.485153, 0.665464, 0.290902, 0.631373)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 35
+border_color = Color(0.10748, 0.10748, 0.10748, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 1
+
+[sub_resource type="Theme" id="Theme_dgjvt"]
+Button/styles/focus = SubResource("StyleBoxEmpty_x6h6v")
+Panel/styles/panel = SubResource("StyleBoxFlat_diml1")
+
+[sub_resource type="LabelSettings" id="LabelSettings_mp1v1"]
+line_spacing = 1.0
+font_size = 18
+shadow_size = 2
+shadow_color = Color(1, 1, 1, 0.164706)
+shadow_offset = Vector2(3.645, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mp1v1"]
+bg_color = Color(0.158499, 0.224566, 0.00449228, 0.580392)
+skew = Vector2(-1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hu557"]
+bg_color = Color(0.0821512, 0.124583, 0.00157629, 0.580392)
+skew = Vector2(1, 0)
+
+[node name="main_space" type="Node2D" node_paths=PackedStringArray("station", "space")]
+script = ExtResource("1_g6x54")
+station = NodePath("Station")
+space = NodePath("CanvasLayerUnder/SubViewportContainer/SubViewport/Space")
+ship = ExtResource("4_qulxb")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+script = ExtResource("3_diml1")
+
+[node name="ShakeTimer" type="Timer" parent="Camera2D"]
+one_shot = true
+
+[node name="CanvasLayerUnder" type="CanvasLayer" parent="."]
+layer = -4
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayerUnder"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.000419337, 0.0449648, 0, 1)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayerUnder"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 795.0
+offset_top = 85.0
+offset_right = -74.0
+offset_bottom = -318.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayerUnder/SubViewportContainer"]
+handle_input_locally = false
+scaling_3d_scale = 0.46
+size = Vector2i(283, 245)
+render_target_update_mode = 4
+
+[node name="Space" parent="CanvasLayerUnder/SubViewportContainer/SubViewport" instance=ExtResource("4_vo0pf")]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayerUnder"]
+anchors_preset = -1
+anchor_left = 0.46
+anchor_top = 0.147
+anchor_right = 0.46
+anchor_bottom = 0.147
+offset_left = -134.92
+offset_top = -0.255997
+offset_right = 0.0800171
+offset_bottom = 233.744
+grow_horizontal = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayerUnder/MarginContainer"]
+layout_mode = 2
+
+[node name="IncomingShipLabel" type="Label" parent="CanvasLayerUnder/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "incoming ship"
+label_settings = ExtResource("5_mp1v1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayerUnder/MarginContainer/VBoxContainer/IncomingShipLabel"]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_hu557")
+}
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayerUnder"]
+anchors_preset = -1
+anchor_left = 0.076
+anchor_top = 0.856
+anchor_right = 0.076
+anchor_bottom = 0.856
+offset_left = -0.552002
+offset_top = -32.688
+offset_right = 159.448
+offset_bottom = 0.311951
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayerUnder/MarginContainer2"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayerUnder/MarginContainer2/VBoxContainer"]
+layout_mode = 2
+
+[node name="SpinLabel2" type="Label" parent="CanvasLayerUnder/MarginContainer2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "spin:"
+label_settings = ExtResource("5_mp1v1")
+
+[node name="SpinLabel" type="Label" parent="CanvasLayerUnder/MarginContainer2/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "25%"
+label_settings = ExtResource("5_mp1v1")
+
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayerUnder"]
+anchors_preset = -1
+anchor_left = 0.066
+anchor_top = 0.147
+anchor_right = 0.066
+anchor_bottom = 0.147
+offset_left = -0.0319977
+offset_top = -0.255997
+offset_right = 105.968
+offset_bottom = 33.744
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayerUnder/MarginContainer3"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayerUnder/MarginContainer3/HBoxContainer"]
+layout_mode = 2
+text = "credits:"
+label_settings = ExtResource("5_mp1v1")
+
+[node name="CreditsLabel" type="Label" parent="CanvasLayerUnder/MarginContainer3/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3"
+label_settings = ExtResource("5_mp1v1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_dgjvt")
+script = ExtResource("3_dgjvt")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_o8u4k")
+
+[node name="Buttons" type="Control" parent="CanvasLayer/UI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.587
+anchor_top = 0.718
+anchor_right = 0.587
+anchor_bottom = 0.718
+offset_left = -120.224
+offset_top = -161.264
+offset_right = -80.224
+offset_bottom = -121.264
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonUp" type="Button" parent="CanvasLayer/UI/Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.737
+anchor_top = 2.845
+anchor_right = 2.737
+anchor_bottom = 2.845
+offset_left = -52.48
+offset_top = -52.8
+offset_right = 52.52
+offset_bottom = 43.2
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("4_x6h6v")
+flat = true
+
+[node name="ButtonDown" type="Button" parent="CanvasLayer/UI/Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.762
+anchor_top = 5.35
+anchor_right = 2.762
+anchor_bottom = 5.35
+offset_left = -52.4801
+offset_top = -48.0
+offset_right = 52.5199
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("5_dgjvt")
+flat = true
+
+[node name="ButtonPort" type="Button" parent="CanvasLayer/UI/Buttons"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = -96.0
+offset_right = 145.0
+offset_bottom = -14.0
+icon = ExtResource("10_hu557")
+flat = true
+
+[node name="Panel" type="Panel" parent="CanvasLayer/UI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -221.0
+offset_right = 215.0
+offset_bottom = 277.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/Panel/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Welcome onboard, Operator!
+
+You're now responsible for the docking of the incoming spaceships. The displays, altough old, will show you which PORT should be aligned. If necessary you can also increase the spin of the station.
+
+Good Luck!
+-Koola Station Management
+
+
+"
+label_settings = SubResource("LabelSettings_mp1v1")
+autowrap_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/UI/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+
+[node name="OkButton" type="Button" parent="CanvasLayer/UI/Panel/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxFlat_mp1v1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_hu557")
+text = "OK!"
+
+[node name="PanelGameOver" type="Panel" parent="CanvasLayer/UI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -221.0
+offset_right = 215.0
+offset_bottom = 277.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/PanelGameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/PanelGameOver/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/PanelGameOver/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Dear Operator, 
+
+After reviewing your recent work we regret to inform you of the termination of your employment here at the Koola Station. 
+
+Sincerely,
+-Koola Station Management
+
+
+"
+label_settings = SubResource("LabelSettings_mp1v1")
+autowrap_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/UI/PanelGameOver/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+
+[node name="RetryButton" type="Button" parent="CanvasLayer/UI/PanelGameOver/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxFlat_mp1v1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_hu557")
+text = "RETRY!"
+
+[node name="Station" parent="." instance=ExtResource("2_vo0pf")]
+position = Vector2(310, 464)
+scale = Vector2(0.508895, 0.508895)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_o8u4k")
+volume_db = -10.0
+autoplay = true
+
+[node name="Ships" type="Node2D" parent="."]
+position = Vector2(310, 60)
+
+[connection signal="timeout" from="Camera2D/ShakeTimer" to="Camera2D" method="_on_shake_timer_timeout"]
+[connection signal="start_game" from="CanvasLayer/UI" to="." method="_on_ui_start_game"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/ButtonUp" to="." method="_on_button_up_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/ButtonDown" to="." method="_on_button_down_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/ButtonPort" to="." method="_on_button_port_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Panel/VBoxContainer/MarginContainer2/OkButton" to="CanvasLayer/UI" method="_on_ok_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/PanelGameOver/VBoxContainer/MarginContainer2/RetryButton" to="." method="_on_retry_button_pressed"]

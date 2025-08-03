@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://ca63bll2urr4y"]
+
+[ext_resource type="Script" uid="uid://bqoojp7o5731d" path="res://scripts/station.gd" id="1_rvx7u"]
+[ext_resource type="Texture2D" uid="uid://b3wkjd1qhkvn8" path="res://graphics/station.png" id="2_rvx7u"]
+[ext_resource type="PackedScene" uid="uid://csb4w63liotiy" path="res://scenes/station_point.tscn" id="2_xmj61"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvx7u"]
+
+[node name="Station" type="Area2D" node_paths=PackedStringArray("points") groups=["Station"]]
+script = ExtResource("1_rvx7u")
+points = [NodePath("AttachmentPoints/StationPoint"), NodePath("AttachmentPoints/StationPoint2"), NodePath("AttachmentPoints/StationPoint3"), NodePath("AttachmentPoints/StationPoint4"), NodePath("AttachmentPoints/StationPoint5"), NodePath("AttachmentPoints/StationPoint6")]
+
+[node name="Station" type="Sprite2D" parent="."]
+modulate = Color(0.423529, 1, 0.564706, 1)
+scale = Vector2(5.03025, 5.03025)
+texture = ExtResource("2_rvx7u")
+
+[node name="AttachmentPoints" type="Node2D" parent="."]
+
+[node name="StationPoint" parent="AttachmentPoints" instance=ExtResource("2_xmj61")]
+position = Vector2(-56, 101)
+rotation = -2.61799
+id = 1
+
+[node name="StationPoint2" parent="AttachmentPoints" instance=ExtResource("2_xmj61")]
+position = Vector2(-116, 2)
+rotation = -1.57079
+id = 2
+
+[node name="StationPoint3" parent="AttachmentPoints" instance=ExtResource("2_xmj61")]
+position = Vector2(59, 99)
+rotation = 2.61799
+id = 3
+
+[node name="StationPoint4" parent="AttachmentPoints" instance=ExtResource("2_xmj61")]
+position = Vector2(116, -2)
+rotation = 1.57079
+id = 4
+
+[node name="StationPoint5" parent="AttachmentPoints" instance=ExtResource("2_xmj61")]
+position = Vector2(-59, -99)
+rotation = -0.506145
+id = 5
+
+[node name="StationPoint6" parent="AttachmentPoints" instance=ExtResource("2_xmj61")]
+position = Vector2(56, -101)
+rotation = 0.506145
+id = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(9.61419, 9.61419)
+shape = SubResource("CircleShape2D_rvx7u")

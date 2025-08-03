@@ -1,0 +1,107 @@
+[gd_scene load_steps=22 format=3 uid="uid://dtkt1bah5m5s8"]
+
+[ext_resource type="Script" uid="uid://d4i68gvgcpuwg" path="res://scripts/space.gd" id="1_rysn1"]
+
+[sub_resource type="Environment" id="Environment_m05qc"]
+background_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_m05qc"]
+colors = PackedColorArray(0, 0.384314, 0, 1, 0.623529, 0.403922, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rysn1"]
+frequency = 0.0063
+offset = Vector3(782.61, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m05qc"]
+color_ramp = SubResource("Gradient_m05qc")
+noise = SubResource("FastNoiseLite_rysn1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rysn1"]
+albedo_texture = SubResource("NoiseTexture2D_m05qc")
+
+[sub_resource type="SphereMesh" id="SphereMesh_m05qc"]
+
+[sub_resource type="Gradient" id="Gradient_rysn1"]
+colors = PackedColorArray(0, 0, 1, 1, 0, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c6rj5"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dtwn4"]
+color_ramp = SubResource("Gradient_rysn1")
+noise = SubResource("FastNoiseLite_c6rj5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x2olr"]
+albedo_texture = SubResource("NoiseTexture2D_dtwn4")
+
+[sub_resource type="Gradient" id="Gradient_c6rj5"]
+offsets = PackedFloat32Array(0.693208, 0.754098, 0.810304, 0.866511)
+colors = PackedColorArray(0, 0, 0, 1, 0.868076, 0.346307, 0.58677, 1, 0.716478, 0.792342, 0.923387, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dtwn4"]
+frequency = 0.1722
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_x2olr"]
+color_ramp = SubResource("Gradient_c6rj5")
+noise = SubResource("FastNoiseLite_dtwn4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1gvwg"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.619608)
+albedo_texture = SubResource("NoiseTexture2D_x2olr")
+
+[sub_resource type="QuadMesh" id="QuadMesh_n0118"]
+
+[sub_resource type="Gradient" id="Gradient_dtwn4"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.594848, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 0, 0.627451, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_x2olr"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1gvwg"]
+invert = true
+color_ramp = SubResource("Gradient_dtwn4")
+noise = SubResource("FastNoiseLite_x2olr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n0118"]
+transparency = 1
+albedo_texture = SubResource("NoiseTexture2D_1gvwg")
+emission_enabled = true
+emission = Color(0.452815, 0.13191, 0.340985, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ocmas"]
+
+[node name="Space" type="Node3D" node_paths=PackedStringArray("camera")]
+script = ExtResource("1_rysn1")
+camera = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.01647, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_m05qc")
+
+[node name="Planet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00118637, 0.0168736, -6.4731)
+material_override = SubResource("StandardMaterial3D_rysn1")
+mesh = SubResource("SphereMesh_m05qc")
+
+[node name="Planet2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.67668, 0, 0, 0, 1.67668, 0, 0, 0, 1.67668, 4.40212, 0, -3.5516)
+material_override = SubResource("StandardMaterial3D_x2olr")
+mesh = SubResource("SphereMesh_m05qc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.823226, 0.401435, -0.401435, 0.567714, -0.582108, 0.582108, 0, -0.707107, -0.707107, -5.61634, 4.03003, -6.98137)
+
+[node name="Space" type="MeshInstance3D" parent="."]
+transform = Transform3D(793.993, 0, 0, 0, 528.515, 0, 0, 0, 192.472, 26.7888, 0, -217.146)
+material_override = SubResource("StandardMaterial3D_1gvwg")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_n0118")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2449.52, 0, 0, 0, -8.08885e-05, -2449.52, 0, 2449.52, -8.08885e-05, 47.7282, 0, -1209.24)
+material_override = SubResource("StandardMaterial3D_n0118")
+mesh = SubResource("PlaneMesh_ocmas")
